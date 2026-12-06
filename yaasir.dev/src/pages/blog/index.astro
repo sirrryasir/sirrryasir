@@ -13,6 +13,7 @@ const posts = (await getCollection("blog"))
   <h1 class="text-[1.875rem] tracking-[-0.02em] leading-tight mb-4">Writing</h1>
   <p class="muted mb-12">{blog.subtitle}</p>
 
+  {posts.length === 0 && <p>Nothing published yet.</p>}
   <ul class="space-y-2 quiet">
     {
       posts.map((post) => (
