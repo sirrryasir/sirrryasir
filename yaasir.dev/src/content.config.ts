@@ -22,6 +22,8 @@ const blog = defineCollection({
     description: z.string(),
     date: z.date(),
     draft: z.boolean().default(false),
+    // false: listed only on /blog, not on the home page.
+    home: z.boolean().default(true),
   }),
 });
 
