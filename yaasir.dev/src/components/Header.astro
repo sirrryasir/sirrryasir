@@ -8,7 +8,11 @@ const isHome = Astro.url.pathname === "/";
 {
   !isHome && (
     <header class="mb-16">
-      <a href="/" class="quiet font-mono font-medium tracking-[-0.02em]">
+      <a
+        href="/"
+        class="quiet inline-flex items-center gap-2.5 font-mono font-medium tracking-[-0.02em]"
+      >
+        <img src={profile.avatar} alt="" width="28" height="28" class="size-7 rounded-full" />
         {profile.name}
       </a>
     </header>

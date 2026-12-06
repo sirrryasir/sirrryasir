@@ -86,8 +86,8 @@ a.quiet:hover {
 /* Section labels and dates: Geist Mono, lowercase, as on the original site. */
 .label {
   font-family: var(--font-mono);
-  font-size: 0.875rem;
-  letter-spacing: 0.01em;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
   color: var(--muted);
 }
 h2.label {

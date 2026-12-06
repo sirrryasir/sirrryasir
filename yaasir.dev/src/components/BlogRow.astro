@@ -4,14 +4,18 @@ interface Props {
   title: string;
   href: string;
   date: Date;
+  description?: string;
 }
 
-const { title, href, date } = Astro.props;
+const { title, href, date, description } = Astro.props;
 ---
 
-<li class="grid sm:grid-cols-[10rem_1fr] gap-x-6">
+<li class="grid sm:grid-cols-[9rem_1fr] gap-x-6">
   <time datetime={date.toISOString()} class="label pt-[0.15rem]">
     {date.toLocaleDateString("en-US", { month: "short", year: "numeric" })}
   </time>
-  <a href={href} class="[text-wrap:balance]">{title}</a>
+  <span>
+    <a href={href} class="[text-wrap:balance]">{title}</a>
+    {description && <span class="muted block mt-1">{description}</span>}
+  </span>
 </li>
