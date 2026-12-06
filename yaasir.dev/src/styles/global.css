@@ -92,6 +92,7 @@ a.quiet:hover {
 }
 h2.label {
   text-transform: lowercase;
+  color: var(--link);
 }
 
 /* Dark mode only: the faint fixed blue glow from the original site. */
