@@ -18,10 +18,10 @@ const { Content } = await render(post);
 
 <BaseLayout title={post.data.title} description={post.data.description}>
   <article>
-    <h1 class="text-[1.75rem] sm:text-[2rem] tracking-tight mb-3">
+    <h1 class="text-[1.875rem] sm:text-[2rem] tracking-[-0.02em] leading-tight mb-4">
       {post.data.title}
     </h1>
-    <p class="muted mb-12">
+    <p class="label mb-12">
       <time datetime={post.data.date.toISOString()}>
         {formatDate(post.data.date)}
       </time>

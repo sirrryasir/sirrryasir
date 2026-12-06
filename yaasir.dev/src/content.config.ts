@@ -10,6 +10,7 @@ const projects = defineCollection({
     url: z.string().optional(),
     github: z.string().optional(),
     featured: z.boolean().default(false),
+    order: z.number().optional(),
     draft: z.boolean().default(false),
   }),
 });

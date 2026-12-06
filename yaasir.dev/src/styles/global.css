@@ -2,7 +2,7 @@
 
 @theme {
   --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
 }
 
 /* Yasir's own scale (from the original site); dark mode follows the system. */
@@ -50,6 +50,11 @@ a:hover {
   text-decoration: underline;
 }
 
+p,
+li {
+  text-wrap: pretty;
+}
+
 h1,
 h2,
 h3 {
@@ -59,15 +64,32 @@ h3 {
 }
 }
 
-/* Links in lists read as text; blue only on hover. */
-.quiet a,
+/* Links in lists read as text with a faint blue underline; full blue on hover. */
+.quiet a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--link) 35%, transparent);
+  text-decoration-thickness: 1px;
+}
+.quiet a:hover {
+  color: var(--link);
+  text-decoration-color: var(--link);
+}
 a.quiet {
   color: var(--text);
 }
-.quiet a:hover,
 a.quiet:hover {
   color: var(--link);
   text-decoration: none;
+}
+
+/* Section labels and dates: Geist Mono, lowercase, as on the original site. */
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  letter-spacing: 0.01em;
+  text-transform: lowercase;
+  color: var(--muted);
 }
 
 /* Dark mode only: the faint fixed blue glow from the original site. */
@@ -96,6 +118,7 @@ a.quiet:hover {
 .prose > * + * {
   margin-top: 1.25em;
 }
+.prose h1,
 .prose h2 {
   font-size: 1.3em;
   margin-top: 2em;
@@ -151,4 +174,11 @@ a.quiet:hover {
 .prose img {
   border-radius: 8px;
   max-width: 100%;
+}
+.prose a {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--link) 40%, transparent);
+}
+.prose a:hover {
+  text-decoration-color: var(--link);
 }

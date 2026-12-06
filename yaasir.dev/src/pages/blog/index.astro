@@ -10,8 +10,8 @@ const posts = (await getCollection("blog"))
 ---
 
 <BaseLayout title="Writing" description={blog.description}>
-  <h1 class="text-[1.5rem] mb-2">Writing</h1>
-  <p class="muted mb-10">{blog.subtitle}</p>
+  <h1 class="text-[1.875rem] tracking-[-0.02em] leading-tight mb-4">Writing</h1>
+  <p class="muted mb-12">{blog.subtitle}</p>
 
   <ul class="space-y-2 quiet">
     {
