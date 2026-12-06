@@ -18,6 +18,6 @@ export const profile = {
 
 export const blog = {
   description:
-    "Posts on software, tooling and AI.",
-  subtitle: "Posts on software, tooling and AI.",
+    "Notes on software and the tools I build.",
+  subtitle: "Notes on software and the tools I build.",
 };
