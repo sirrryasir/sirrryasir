@@ -12,7 +12,7 @@ Generic MongoDB viewers like Compass show documents, but not the schemas you wro
 npx mongoose-studio
 ```
 
-It's on npm and has passed 2,000 downloads. The rest of this post is how it works.
+It's [on npm](https://www.npmjs.com/package/mongoose-studio), with about 2,800 downloads by December 2026. The rest of this post is how it works.
 
 ## Using the project's own Mongoose
 
@@ -24,7 +24,7 @@ So the CLI first looks for `node_modules/mongoose` in the current project and im
 
 Next it looks for a models folder in the usual places: `src/models`, `models`, `lib/models` and `dist/models`. `--models` overrides the search. It imports every `.js` and `.ts` file in that folder. Importing a model file is enough to run `mongoose.model(...)` and register it, so the tool needs no config file and no list of models.
 
-Each file that fails to import is reported by name, and the others still load.
+Each file that fails to import is reported by name, and the others still load. The cost of this approach: importing a file runs all of its top-level code, so a model file that also connects to a database or starts a job will do that too. Keep model files to schemas and `mongoose.model(...)`.
 
 ## Reading the schema
 
@@ -51,11 +51,7 @@ A small [Hono](https://hono.dev) server then:
 
 ## The UI
 
-- A virtualized grid, so large collections scroll without rendering every row.
-- Tabs, to keep several models open at once.
-- A visual filter builder that supports `$gt`, `$in` and `$regex`.
-- A visual aggregation pipeline builder.
-- Create, edit and delete, with a form view and a JSON view.
+The grid is virtualized, so large collections scroll without rendering every row, and models open in tabs. Filters and aggregation pipelines can be built visually, and documents can be created, edited and deleted in a form or as JSON.
 
 Editing is on by default, because the tool is meant for local development data. Pass `--readonly` when you point it at anything you can't afford to change.
 
