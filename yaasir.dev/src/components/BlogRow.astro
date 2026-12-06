@@ -9,7 +9,7 @@ interface Props {
 const { title, href, date } = Astro.props;
 ---
 
-<li class="grid grid-cols-[10rem_1fr] gap-x-6">
+<li class="grid sm:grid-cols-[10rem_1fr] gap-x-6">
   <time datetime={date.toISOString()} class="label pt-[0.15rem]">
     {date.toLocaleDateString("en-US", { month: "short", year: "numeric" })}
   </time>
