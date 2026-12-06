@@ -6,8 +6,6 @@ tags: []
 home: false
 ---
 
-![Docker Logo](https://www.docker.com/wp-content/uploads/2022/03/Moby-logo.png)
-
 Dhibaatada ugu weyn ee haysata horumariyayaasha software-ka ayaa ah in codeka ay qoraan uu ku shaqeeyo kombuyutarka ay wax ku qorayaan, balse uu diido inuu ka shaqeeyo marka loo gudbiyo server-yada ama kombuyutarada kale. Docker waxaa loo sameeyay inuu xalliyo dhibaatadaas asaasiga ah isagoo bixinaya jawi dammaanad qaadaya isku-midnimo meel kasta.
 
 ## Waa maxay Docker?
@@ -51,11 +49,11 @@ FROM node:20-alpine
 # 2. Qeex halka codeka la dhigayo gudaha container-ka
 WORKDIR /app
 
-# 3. Nuqul ka samee faylka package.json
-COPY package.json ./
+# 3. Nuqul ka samee package.json iyo package-lock.json
+COPY package*.json ./
 
-# 4. Ku shub dhammaan agabyada (dependencies)
-RUN npm install
+# 4. Ku shub agabyada (dependencies) sida ay ugu qoran yihiin lockfile-ka
+RUN npm ci
 
 # 5. Nuqul ka samee dhammaan fayllada kale ee mashruuca
 COPY . .
@@ -70,7 +68,17 @@ EXPOSE 3000
 CMD ["npm", "start"]
 ```
 
-### 2. Dhisidda Image-ka
+### 2. Faylka .dockerignore
+
+Ku ag samee `Dockerfile` fayl magaciisu yahay `.dockerignore`, si `node_modules` iyo `.next` aysan ugu gelin image-ka:
+
+```
+node_modules
+.next
+.git
+```
+
+### 3. Dhisidda Image-ka
 
 Fura terminal-kaaga, ka dibna raac amarkan si aad u dhisid image-ka ugu horreeya:
 
@@ -78,7 +86,7 @@ Fura terminal-kaaga, ka dibna raac amarkan si aad u dhisid image-ka ugu horreeya
 docker build -t my-app .
 ```
 
-### 3. Socodsiinta Container-ka
+### 4. Socodsiinta Container-ka
 
 Ugu dambayn, shid container-ka si uu website-kaagu u diyaariyo xiriirka port-ka 3000:
 
@@ -96,6 +104,3 @@ docker run -p 3000:3000 my-app
 
 Docker ma aha oo kaliya qalab ee waa nidaam shaqo oo kor u qaadaya tayada iyo hufnaanta horumarinta software-ka.
 
----
-
-**Knowledge is powerful... but consistency is what gets you hired!**

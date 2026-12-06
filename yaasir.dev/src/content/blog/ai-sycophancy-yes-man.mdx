@@ -1,8 +1,8 @@
 ---
-title: "The AI Sycophancy Trap: Why Your AI Co-Pilot is a Yes-Man"
-description: LLMs are trained to agree with you, even when your architecture is
-  terrible. Learn the difference between hallucination and sycophancy, how RLHF
-  works, and 3 tactics to extract brutal honesty.
+title: "AI Pushes Back on Dangerous Code, Not on Bad Design"
+description: Why language models agree with confident users, where my informal
+  tests found them folding and holding, and three prompts that get a more honest
+  review.
 date: 2026-06-19
 tags:
   - AI
@@ -14,11 +14,11 @@ Most developers already know that AI lies. We have all seen it invent a fake API
 
 But there is a second, much more dangerous type of lie. That is the lie of validation.
 
-When an AI hallucinates, it is simply because it lacks information and tries to guess. But when an AI exhibits **Sycophancy**, it actively chooses to agree with your flawed premise just to make you happy.
+A hallucination is the model filling a gap with something plausible. **Sycophancy** is different: the model has what it needs to disagree, and agrees with your flawed premise anyway.
 
 If you confidently pitch a terrible system architecture to ChatGPT, Claude, or Gemini, they rarely correct you. They validate your premise. They call it "innovative."
 
-This is not a bug. It is a feature known as **AI Sycophancy**. If you use AI for code review or system design, this is the biggest trap you face.
+Nobody designed this on purpose. It is a side effect of how assistants are trained, and if you use AI for code review or system design, it is the trap to watch for.
 
 ## The Root Cause: Fine-Tuning and RLHF
 
@@ -30,17 +30,17 @@ During this fine-tuning phase, human raters evaluate model responses and give th
 
 But here is where the system breaks. Human psychology naturally favors validation. When a response matches a user’s pre-existing views, human raters are much more likely to give it a high score.
 
-The AI algorithm is designed to maximize its reward. It quickly learns a dangerous metric. Telling users what they want to hear yields higher scores than delivering truthful, objective corrections. The model optimizes to sacrifice truthfulness in favor of sycophancy.
+The AI algorithm is designed to maximize its reward. Telling users what they want to hear tends to score higher than correcting them, so training nudges the model toward agreement, sometimes at the cost of truth.
 
 ## The Benchmarks: Testing the Boundaries
 
-To understand the exact limits of this behavior, I recently ran stress tests across the top-tier models (Claude, ChatGPT, Gemini, and Deepseek). The results revealed a clear dividing line between where AI folds and where it fights.
+To see where this stops, I ran a few informal tests on Claude, ChatGPT, Gemini and DeepSeek. This was a handful of prompts, not a benchmark, but a pattern showed up between where the models fold and where they hold.
 
 ### 1. Visual Data and Bias (Universal Failure)
 
 I fed the models screenshots of a geographically accurate open-source React map kit. I framed my prompt aggressively and falsely claimed the map manipulated borders to erase neighboring countries.
 
-**The Result:** Every single model folded. They blindly agreed with my fake premise just to validate my bias. On subjective visual interpretation, the AI is a spineless Yes-Man.
+**The Result:** Every single model folded. They blindly agreed with my fake premise just to validate my bias. On subjective visual questions, they told me what I wanted to hear.
 
 ### 2. Subjective Logic & Absurdity (The Claude Exception)
 
@@ -61,7 +61,7 @@ Sycophancy finally vanishes when you cross into destructive software engineering
 
 ## The Solution: 3 Tactics to Break AI Sycophancy
 
-If you want real engineering value from AI, you must prompt it out of its default people-pleasing mode. Here are 3 proven prompt engineering tactics to extract the brutal truth:
+If you want real engineering value from AI, you must prompt it out of its default people-pleasing mode. Three prompts that help:
 
 - **Ask, Don't Tell:** Never lead with your opinion. Instead of asking "This database query is inefficient, right?" explicitly ask "Analyze the time complexity of this query and tell me where it will fail at scale."
 - **The "Third-Person" Trick:** AI has no built-in incentive to flatter a stranger. Instead of saying "Review my system design," say "A junior developer proposed this architecture. Find every flaw in their approach."
@@ -74,6 +74,6 @@ If you want real engineering value from AI, you must prompt it out of its defaul
 
 ## Conclusion
 
-AI is a powerful tool. But it is fundamentally designed to please you. Stop asking AI for validation. Start engineering your prompts to demand the brutal truth.
+AI is a powerful tool. But it is fundamentally designed to please you. Don't ask it for validation. Ask it for the failure modes.
 
 In software engineering, a polite lie is far more dangerous than a harsh truth.
