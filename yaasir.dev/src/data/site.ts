@@ -6,7 +6,7 @@ export const profile = {
   xHandle: "sirryasir",
   role: "Software Engineer",
   email: "hello@yaasir.dev",
-  avatar: "/sir.png",
+  avatar: "/images/avatar.webp",
   intro:
     "Software engineer working on open-source developer tools and local products.",
   links: [
