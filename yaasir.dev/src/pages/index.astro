@@ -1,58 +1,64 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import HeroSection from "@/components/HeroSection.astro";
-import ProjectRow from "@/components/ProjectRow.astro";
 import BlogRow from "@/components/BlogRow.astro";
-import SectionHeader from "@/components/SectionHeader.astro";
-import { getReadingTime } from "@/utils/readingTime";
+import { profile } from "@/data/site";
 
-const allProjects = (await getCollection("projects"))
+const projects = (await getCollection("projects"))
   .filter((project) => project.data.draft !== true)
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
-const allPosts = (await getCollection("blog"))
+const posts = (await getCollection("blog"))
   .filter((post) => post.data.draft !== true)
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, 3);
+  .slice(0, 5);
 ---
 
 <BaseLayout>
-  <HeroSection />
+  <h1 class="text-[1.75rem] font-semibold tracking-tight mb-5">{profile.name}</h1>
 
-  <div class="px-8 mx-auto max-w-3xl space-y-24 pb-24">
-    <section>
-      <SectionHeader title="Work" />
-      <div class="flex flex-col gap-1 mt-4">
-        {
-          allProjects.map((project) => (
-            <ProjectRow
-              title={project.data.title}
-              description={project.data.description}
-              githubUrl={project.data.github}
-              liveUrl={project.data.url}
-            />
-          ))
-        }
-      </div>
-    </section>
+  <p>
+    Software engineer. I work on open-source developer tools, mostly things I
+    wanted on my own machine first. I also mentor students at Ardaykaab Academy.
+  </p>
 
-    <section>
-      <SectionHeader title="Writing" href="/blog/" linkLabel="Read all posts" />
-      <div class="flex flex-col gap-1 mt-4">
-        {
-          allPosts.map((post) => (
-            <BlogRow
-              title={post.data.title}
-              description={post.data.description}
-              href={`/blog/${post.id.replace(/\.mdx?$/, "")}/`}
-              date={post.data.date}
-              readTime={getReadingTime(post.body || "")}
-              tags={post.data.tags}
-            />
-          ))
-        }
-      </div>
-    </section>
-  </div>
+  <section class="mt-14">
+    <h2 class="text-[0.95rem] font-semibold mb-3">Now</h2>
+    <p>Reading and researching Islamic psychology.</p>
+  </section>
+
+  <section class="mt-14">
+    <h2 class="text-[0.95rem] font-semibold mb-3">Work</h2>
+    <ul class="space-y-4 quiet">
+      {
+        projects.map((p) => {
+          const href = p.data.url || p.data.github;
+          return (
+            <li class="grid sm:grid-cols-[10rem_1fr] gap-x-6 [text-wrap:pretty]">
+              <span class="font-medium">
+                {href ? <a href={href}>{p.data.title}</a> : p.data.title}
+              </span>
+              <span class="muted">{p.data.description}</span>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </section>
+
+  <section class="mt-14">
+    <h2 class="text-[0.95rem] font-semibold mb-3">Writing</h2>
+    <ul class="space-y-2 quiet">
+      {
+        posts.map((post) => (
+          <BlogRow
+            title={post.data.title}
+            href={`/blog/${post.id.replace(/\.mdx?$/, "")}/`}
+            date={post.data.date}
+          />
+        ))
+      }
+    </ul>
+    <p class="mt-4"><a href="/blog/" class="muted">All writing</a></p>
+  </section>
 </BaseLayout>

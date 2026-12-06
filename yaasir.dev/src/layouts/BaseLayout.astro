@@ -5,7 +5,6 @@ import Footer from "@/components/Footer.astro";
 import Analytics from "@vercel/analytics/astro";
 import SpeedInsights from "@vercel/speed-insights/astro";
 import SEO from "@/components/SEO.astro";
-import InteractiveScripts from "@/components/InteractiveScripts.astro";
 
 interface Props {
   title?: string;
@@ -17,46 +16,33 @@ const { title, description, image } = Astro.props;
 ---
 
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="theme-color" content="#f8f9fc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#050507" media="(prefers-color-scheme: dark)" />
     <meta name="robots" content="index, follow" />
 
-    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&family=Instrument+Serif:ital@0;1&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&display=swap"
       rel="stylesheet"
     />
 
     <SEO title={title} description={description} image={image} />
-
-    <!-- Dark mode: set before render to avoid flash -->
-    <script is:inline>
-      (function () {
-        const saved = localStorage.getItem("theme");
-        const prefersDark = window.matchMedia(
-          "(prefers-color-scheme: dark)",
-        ).matches;
-        const isDark = saved ? saved === "dark" : prefersDark;
-        // Dark = no class on html; Light = html.light
-        document.documentElement.classList.toggle("light", !isDark);
-      })();
-    </script>
   </head>
 
-  <body class="bg-glow min-h-svh flex flex-col relative overflow-x-hidden">
-    <div id="cursor-spotlight"></div>
-    <Header />
-    <main class="relative z-10 flex-1">
-      <slot />
-    </main>
-    <Footer />
+  <body class="min-h-svh">
+    <div class="mx-auto max-w-[38rem] px-6 py-16 sm:py-24">
+      <Header />
+      <main>
+        <slot />
+      </main>
+      <Footer />
+    </div>
 
-    <InteractiveScripts />
     <Analytics />
     <SpeedInsights />
   </body>
