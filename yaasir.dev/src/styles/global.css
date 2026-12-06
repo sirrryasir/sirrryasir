@@ -68,7 +68,7 @@ h3 {
 .quiet a {
   color: var(--text);
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--link) 35%, transparent);
+  text-decoration-color: color-mix(in srgb, var(--link) 55%, transparent);
   text-decoration-thickness: 1px;
 }
 .quiet a:hover {
@@ -88,8 +88,10 @@ a.quiet:hover {
   font-family: var(--font-mono);
   font-size: 0.875rem;
   letter-spacing: 0.01em;
-  text-transform: lowercase;
   color: var(--muted);
+}
+h2.label {
+  text-transform: lowercase;
 }
 
 /* Dark mode only: the faint fixed blue glow from the original site. */
