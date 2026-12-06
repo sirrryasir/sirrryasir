@@ -44,7 +44,7 @@ const posts = (await getCollection("blog"))
           const href = p.data.url || p.data.github;
           return (
             <li class="grid sm:grid-cols-[10rem_1fr] gap-x-6 [text-wrap:pretty]">
-              <span>
+              <span class="font-medium">
                 {href ? <a href={href}>{p.data.title}</a> : p.data.title}
               </span>
               <span class="muted">{p.data.description}</span>
