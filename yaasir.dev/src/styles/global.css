@@ -185,3 +185,25 @@ h2.label {
 .prose a:hover {
   text-decoration-color: var(--link);
 }
+
+/* Arabic (Qur'an verses): Amiri Quran is only downloaded on pages that contain Arabic. */
+[lang="ar"] {
+  font-family: "Amiri Quran", "Amiri", serif;
+  unicode-bidi: isolate;
+}
+.prose span[lang="ar"] {
+  font-size: 1.15em;
+}
+.prose .ayah {
+  direction: rtl;
+  text-align: right;
+  font-size: 1.5em;
+  line-height: 2.1;
+  margin-top: 1.75rem;
+}
+.prose .ayah + .ayah-ref {
+  margin-top: 0.25em;
+  text-align: right;
+  color: var(--muted);
+  font-size: 0.9em;
+}
