@@ -26,7 +26,11 @@ Research on guilt and shame helped me see why. Guilt is about what you did, and 
 
 *"And those who, when they commit an immorality or wrong themselves, remember Allah and seek forgiveness for their sins (and who can forgive sins except Allah?) and do not persist in what they have done while they know."* (Āl ʿImrān 3:135)
 
-Nowhere in there do they decide they're worthless. And when the voice does tip into that, the Qur'an answers it: <span lang="ar" dir="rtl">لَا تَقْنَطُوا مِن رَّحْمَةِ ٱللَّهِ</span>, do not despair of the mercy of Allah (az-Zumar 39:53).
+Nowhere in there do they decide they're worthless. And when the voice does tip into that, the Qur'an answers it:
+
+<p class="ayah" lang="ar" dir="rtl">لَا تَقْنَطُوا مِن رَّحْمَةِ ٱللَّهِ</p>
+
+<p class="ayah-ref">"Do not despair of the mercy of Allah." (az-Zumar 39:53)</p>
 
 That mercy is for the one who turns back. This doesn't mean taking the sin lightly. It is reported from Ibn Masʿūd that despairing of Allah's mercy and feeling safe from His plan are among the greatest sins (quoted by Ibn al-Qayyim in *Madārij al-Sālikīn*). Despair and carelessness both end with nothing changing. The regret is meant to stay, pointed at what you did, until it gets you moving.
 
