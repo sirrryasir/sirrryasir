@@ -17,7 +17,7 @@ const { Content } = await render(post);
 const { so, lang } = post.data;
 const body = post.body || "";
 const [enBody, soBody] = so ? body.split('<div data-lang="so"') : [body, ""];
-const meta = (l: string, text: string) => `${formatDate(post.data.date, l)} · ${getReadingTime(text, l)}`;
+const meta = (l: string, text: string) => `${formatDate(post.data.date)} · ${getReadingTime(text, l)}`;
 ---
 
 <BaseLayout title={post.data.title} description={post.data.description} lang={post.data.lang}>

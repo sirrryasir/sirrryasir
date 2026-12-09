@@ -14,7 +14,7 @@ const { title, href, date, description, lang = "en", hasSo } = Astro.props;
 
 <li class="grid sm:grid-cols-[9rem_1fr] gap-x-6">
   <time datetime={date.toISOString()} class="label pt-[0.15rem]">
-    {date.toLocaleDateString(lang === "so" ? "so" : "en-US", { month: "short", year: "numeric" })}
+    {date.toLocaleDateString("en-US", { month: "short", year: "numeric" })}
   </time>
   <span>
     <a href={href} class="[text-wrap:balance]" lang={lang}>{title}</a>
