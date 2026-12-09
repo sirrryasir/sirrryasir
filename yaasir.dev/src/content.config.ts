@@ -24,6 +24,9 @@ const blog = defineCollection({
     draft: z.boolean().default(false),
     // false: listed only on /blog, not on the home page.
     home: z.boolean().default(true),
+    lang: z.enum(["en", "so"]).default("en"),
+    // id of the same post in the other language; shows a language switch.
+    translation: z.string().optional(),
   }),
 });
 

@@ -2,6 +2,7 @@
 title: "Already ruined"
 description: "What to do after you slip: the self that blames itself, why one lapse often becomes a relapse, and why guilt helps where shame doesn't."
 date: 2026-12-07
+translation: already-ruined-so
 tags:
   - Islamic Psychology
 ---

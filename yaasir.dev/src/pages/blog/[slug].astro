@@ -16,7 +16,7 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<BaseLayout title={post.data.title} description={post.data.description}>
+<BaseLayout title={post.data.title} description={post.data.description} lang={post.data.lang}>
   <article>
     <h1 class="text-[1.875rem] sm:text-[2rem] tracking-[-0.02em] leading-tight mb-4">
       {post.data.title}
@@ -26,6 +26,14 @@ const { Content } = await render(post);
         {formatDate(post.data.date)}
       </time>
       {" · "}{getReadingTime(post.body || "")}
+      {post.data.translation && (
+        <>
+          {" · "}
+          <a href={`/blog/${post.data.translation}/`} hreflang={post.data.lang === "en" ? "so" : "en"}>
+            {post.data.lang === "en" ? "Soomaali" : "English"}
+          </a>
+        </>
+      )}
     </p>
 
     <div class="prose">
