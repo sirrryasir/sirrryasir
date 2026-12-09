@@ -5,7 +5,7 @@ import BlogRow from "@/components/BlogRow.astro";
 import { blog } from "@/data/site";
 
 const posts = (await getCollection("blog"))
-  .filter((post) => post.data.draft !== true && (post.data.lang === "en" || !post.data.translation))
+  .filter((post) => post.data.draft !== true)
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 
@@ -22,7 +22,7 @@ const posts = (await getCollection("blog"))
           href={`/blog/${post.id.replace(/\.mdx?$/, "")}/`}
           date={post.data.date}
           lang={post.data.lang}
-          translation={post.data.translation}
+          hasSo={!!post.data.so}
         />
       ))
     }

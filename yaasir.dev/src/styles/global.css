@@ -118,7 +118,8 @@ h2.label {
 }
 
 /* Blog posts */
-.prose > * + * {
+.prose > * + *,
+.prose > [data-lang] > * + * {
   margin-top: 1.25em;
 }
 .prose h1,

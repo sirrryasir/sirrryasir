@@ -14,24 +14,23 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+const { so, lang } = post.data;
+const body = post.body || "";
+const [enBody, soBody] = so ? body.split('<div data-lang="so"') : [body, ""];
+const meta = (l: string, text: string) => `${formatDate(post.data.date, l)} · ${getReadingTime(text, l)}`;
 ---
 
 <BaseLayout title={post.data.title} description={post.data.description} lang={post.data.lang}>
   <article>
-    <h1 class="text-[1.875rem] sm:text-[2rem] tracking-[-0.02em] leading-tight mb-4">
+    <h1 class="text-[1.875rem] sm:text-[2rem] tracking-[-0.02em] leading-tight mb-4" data-so={so?.title}>
       {post.data.title}
     </h1>
     <p class="label mb-12">
-      <time datetime={post.data.date.toISOString()}>
-        {formatDate(post.data.date, post.data.lang)}
-      </time>
-      {" · "}{getReadingTime(post.body || "", post.data.lang)}
-      {post.data.translation && (
+      <time datetime={post.data.date.toISOString()} data-so={so && meta("so", soBody)}>{meta(lang, enBody)}</time>
+      {so && (
         <>
           {" · "}
-          <a href={`/blog/${post.data.translation}/`} hreflang={post.data.lang === "en" ? "so" : "en"}>
-            {post.data.lang === "en" ? "Soomaali" : "English"}
-          </a>
+          <button type="button" id="lang-switch" class="underline cursor-pointer" lang="so">Soomaali</button>
         </>
       )}
     </p>
@@ -40,4 +39,30 @@ const { Content } = await render(post);
       <Content />
     </div>
   </article>
+  {so && (
+    <script is:inline>
+      // One URL, two languages: ?lang=so or the remembered choice shows Somali.
+      (() => {
+        const q = new URLSearchParams(location.search).get("lang");
+        const swap = (el) => { const o = el.textContent.trim(); el.textContent = el.dataset.so; el.dataset.so = o; };
+        const btn = document.getElementById("lang-switch");
+        let cur = "en";
+        const set = (l) => {
+          if (l === cur) return;
+          cur = l;
+          document.querySelectorAll("[data-lang]").forEach((d) => (d.hidden = d.dataset.lang !== l));
+          document.querySelectorAll("article [data-so]").forEach(swap);
+          document.documentElement.lang = l;
+          btn.textContent = l === "so" ? "English" : "Soomaali";
+          btn.lang = l === "so" ? "en" : "so";
+          const u = new URL(location.href);
+          l === "so" ? u.searchParams.set("lang", "so") : u.searchParams.delete("lang");
+          history.replaceState(null, "", u);
+          localStorage.setItem("lang", l);
+        };
+        btn.addEventListener("click", () => set(cur === "en" ? "so" : "en"));
+        set(q === "so" || q === "en" ? q : localStorage.getItem("lang") || "en");
+      })();
+    </script>
+  )}
 </BaseLayout>

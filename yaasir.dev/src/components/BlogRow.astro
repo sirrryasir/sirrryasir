@@ -6,10 +6,10 @@ interface Props {
   date: Date;
   description?: string;
   lang?: string;
-  translation?: string;
+  hasSo?: boolean;
 }
 
-const { title, href, date, description, lang = "en", translation } = Astro.props;
+const { title, href, date, description, lang = "en", hasSo } = Astro.props;
 ---
 
 <li class="grid sm:grid-cols-[9rem_1fr] gap-x-6">
@@ -18,8 +18,8 @@ const { title, href, date, description, lang = "en", translation } = Astro.props
   </time>
   <span>
     <a href={href} class="[text-wrap:balance]" lang={lang}>{title}</a>
-    {translation && <span class="muted"> · <a href={`/blog/${translation}/`} hreflang="so" lang="so">Soomaali</a></span>}
-    {lang === "so" && !translation && <span class="muted" lang="so"> · Soomaali</span>}
+    {hasSo && <span class="muted"> · <a href={`${href}?lang=so`} hreflang="so" lang="so">Soomaali</a></span>}
+    {lang === "so" && <span class="muted" lang="so"> · Soomaali</span>}
     {description && <span class="muted block mt-1">{description}</span>}
   </span>
 </li>

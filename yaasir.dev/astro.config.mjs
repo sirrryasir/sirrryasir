@@ -8,6 +8,7 @@ import rehypeExternalLinks from "rehype-external-links";
 export default defineConfig({
   site: "https://yaasir.dev",
   prefetch: true,
+  redirects: { "/blog/already-ruined-so": "/blog/already-ruined/?lang=so" },
   integrations: [mdx(), sitemap()],
   vite: {
     plugins: [tailwindcss()],
