@@ -5,17 +5,21 @@ interface Props {
   href: string;
   date: Date;
   description?: string;
+  lang?: string;
+  translation?: string;
 }
 
-const { title, href, date, description } = Astro.props;
+const { title, href, date, description, lang = "en", translation } = Astro.props;
 ---
 
 <li class="grid sm:grid-cols-[9rem_1fr] gap-x-6">
   <time datetime={date.toISOString()} class="label pt-[0.15rem]">
-    {date.toLocaleDateString("en-US", { month: "short", year: "numeric" })}
+    {date.toLocaleDateString(lang === "so" ? "so" : "en-US", { month: "short", year: "numeric" })}
   </time>
   <span>
-    <a href={href} class="[text-wrap:balance]">{title}</a>
+    <a href={href} class="[text-wrap:balance]" lang={lang}>{title}</a>
+    {translation && <span class="muted"> · <a href={`/blog/${translation}/`} hreflang="so" lang="so">Soomaali</a></span>}
+    {lang === "so" && !translation && <span class="muted" lang="so"> · Soomaali</span>}
     {description && <span class="muted block mt-1">{description}</span>}
   </span>
 </li>

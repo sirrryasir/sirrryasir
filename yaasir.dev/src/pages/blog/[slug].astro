@@ -23,9 +23,9 @@ const { Content } = await render(post);
     </h1>
     <p class="label mb-12">
       <time datetime={post.data.date.toISOString()}>
-        {formatDate(post.data.date)}
+        {formatDate(post.data.date, post.data.lang)}
       </time>
-      {" · "}{getReadingTime(post.body || "")}
+      {" · "}{getReadingTime(post.body || "", post.data.lang)}
       {post.data.translation && (
         <>
           {" · "}
