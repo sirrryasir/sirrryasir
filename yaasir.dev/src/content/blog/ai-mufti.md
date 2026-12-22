@@ -12,7 +12,7 @@ tags:
 
 <div data-lang="en">
 
-In the time of the Prophet ﷺ, a wounded man became junub. He was told he had to do ghusl, the full ritual wash. He did, and he died. When the Prophet ﷺ heard, he said:
+In the time of the Prophet <span lang="ar">ﷺ</span>, a wounded man became junub. He was told he had to do ghusl, the full ritual wash. He did, and he died. When the Prophet <span lang="ar">ﷺ</span> heard, he said:
 
 <p class="ayah" lang="ar" dir="rtl">قَتَلُوهُ قَتَلَهُمُ اللَّهُ، أَلَمْ يَكُنْ شِفَاءُ الْعِيِّ السُّؤَالَ</p>
 
@@ -49,7 +49,7 @@ Wallahu a'lam.
 
 <div data-lang="so" lang="so" hidden>
 
-Wakhtigii Nebiga ﷺ, nin dhaawac qabay ayaa junub noqday. Waxaa lagu yidhi waa inaad maydhato, markaasuu maydhay, dabadeedna wuu dhintay. Markii Nebiga ﷺ arrintaas loo sheegay, wuxuu yidhi:
+Wakhtigii Nebiga <span lang="ar">ﷺ</span>, nin dhaawac qabay ayaa junub noqday. Waxaa lagu yidhi waa inaad maydhato, markaasuu maydhay, dabadeedna wuu dhintay. Markii Nebiga <span lang="ar">ﷺ</span> arrintaas loo sheegay, wuxuu yidhi:
 
 <p class="ayah" lang="ar" dir="rtl">قَتَلُوهُ قَتَلَهُمُ اللَّهُ، أَلَمْ يَكُنْ شِفَاءُ الْعِيِّ السُّؤَالَ</p>
 
